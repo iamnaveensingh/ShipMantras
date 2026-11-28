@@ -111,9 +111,24 @@ img {
 .btn-primary {
   position: relative;
   overflow: hidden;
+  border: none;
   background: var(--gradient-cta);
   color: #FFFFFF;
   box-shadow: 0 8px 20px rgba(36, 99, 235, 0.28);
+}
+
+.hero-actions .btn-primary,
+.cta-banner-actions .btn-primary {
+  background: #FFFFFF;
+  color: var(--navy);
+  box-shadow: 0 10px 26px rgba(11, 31, 91, 0.28);
+}
+
+.hero-actions .btn-primary:hover,
+.cta-banner-actions .btn-primary:hover {
+  background: #F1F5F9;
+  color: var(--royal-blue);
+  box-shadow: 0 14px 30px rgba(11, 31, 91, 0.36);
 }
 
 .btn-primary::before {
