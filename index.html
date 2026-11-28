@@ -90,7 +90,7 @@
           <form id="lead-form" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label for="fullName">Full Name <span class="req">*</span></label>
+                <label for="fullName">Name <span class="req">*</span></label>
                 <input type="text" id="fullName" name="fullName" placeholder="e.g. Aarav Sharma" required />
                 <span class="error-msg"></span>
               </div>
@@ -108,7 +108,7 @@
                 <span class="error-msg"></span>
               </div>
               <div class="form-group">
-                <label for="companyName">Company / Business Name <span class="req">*</span></label>
+                <label for="companyName">Company Name <span class="req">*</span></label>
                 <input type="text" id="companyName" name="companyName" placeholder="e.g. BloomCraft Studio" required />
                 <span class="error-msg"></span>
               </div>
@@ -116,28 +116,35 @@
 
             <div class="form-row">
               <div class="form-group">
-                <label for="monthlyVolume">Monthly Order Volume <span class="req">*</span></label>
-                <select id="monthlyVolume" name="monthlyVolume" required>
-                  <option value="">Select monthly shipments</option>
-                  <option value="1 - 50 Shipments">1 – 50 Shipments / month</option>
-                  <option value="51 - 250 Shipments">51 – 250 Shipments / month</option>
-                  <option value="251 - 1,000 Shipments">251 – 1,000 Shipments / month</option>
-                  <option value="1,001 - 5,000 Shipments">1,001 – 5,000 Shipments / month</option>
-                  <option value="5,000+ Shipments">5,000+ Shipments / month</option>
-                  <option value="Individual / Occasional">Individual / Occasional</option>
-                </select>
+                <label for="pickupPincode">Pickup Pincode <span class="req">*</span></label>
+                <input type="text" id="pickupPincode" name="pickupPincode" placeholder="e.g. 110008" maxlength="6" inputmode="numeric" required />
                 <span class="error-msg"></span>
               </div>
               <div class="form-group">
-                <label for="pickupPincode">Pickup Location PIN Code <span class="req">*</span></label>
-                <input type="text" id="pickupPincode" name="pickupPincode" placeholder="e.g. 110008" maxlength="6" inputmode="numeric" required />
+                <label for="monthlyVolume">Monthly Order Count <span class="req">*</span></label>
+                <select id="monthlyVolume" name="monthlyVolume" required>
+                  <option value="">Select monthly order count</option>
+                  <option value="1 - 50 Orders">1 – 50 Orders / month</option>
+                  <option value="51 - 250 Orders">51 – 250 Orders / month</option>
+                  <option value="251 - 1,000 Orders">251 – 1,000 Orders / month</option>
+                  <option value="1,001 - 5,000 Orders">1,001 – 5,000 Orders / month</option>
+                  <option value="5,000+ Orders">5,000+ Orders / month</option>
+                </select>
                 <span class="error-msg"></span>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="businessType">Describe Your Business (Type / Industry) <span class="req">*</span></label>
-              <input type="text" id="businessType" name="businessType" placeholder="e.g. D2C Apparel Brand, E-commerce Seller, SME, Individual" required />
+              <label for="businessType">Business Description <span class="req">*</span></label>
+              <select id="businessType" name="businessType" required>
+                <option value="">Select business type</option>
+                <option value="D2C/Online Brand">D2C/Online Brand</option>
+                <option value="E-commerce Brand (Amazon/Flipkart/Marketplace)">E-commerce Brand (Amazon/Flipkart/Marketplace)</option>
+                <option value="Omnichannel">Omnichannel</option>
+                <option value="Retailer/Physical store">Retailer/Physical store</option>
+                <option value="B2B/Wholesaler">B2B/Wholesaler</option>
+                <option value="Manufacturer">Manufacturer</option>
+              </select>
               <span class="error-msg"></span>
             </div>
 

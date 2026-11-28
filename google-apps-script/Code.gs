@@ -23,13 +23,13 @@ function doPost(e) {
       sheet = ss.insertSheet(SHEET_NAME);
       sheet.appendRow([
         'Timestamp',
-        'Full Name',
+        'Name',
         'Mobile Number',
         'Email Address',
-        'Company / Business Name',
-        'Monthly Order Volume',
-        'Pickup PIN Code',
-        'Business Type / Industry',
+        'Company Name',
+        'Pickup Pincode',
+        'Monthly Order Count',
+        'Business Description',
         'Privacy Policy Accepted'
       ]);
       sheet.getRange(1, 1, 1, 9).setFontWeight('bold');
@@ -43,8 +43,8 @@ function doPost(e) {
       p.mobileNumber || '',
       p.email || '',
       p.companyName || '',
-      p.monthlyVolume || '',
       p.pickupPincode || '',
+      p.monthlyVolume || '',
       p.businessType || '',
       p.privacyPolicy || ''
     ];
