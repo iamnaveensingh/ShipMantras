@@ -5,7 +5,7 @@
  */
 
 // TODO: Replace this with your deployed Google Apps Script Web App URL
-const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyq6_apR6CD64dysPqsfYA1MIZT_gfmC3oLmWzCQeXrpuakKkwmhzBMlX2D3RBzTXwQJg/exec';
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
