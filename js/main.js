@@ -1,6 +1,6 @@
 /**
  * Ship Mantras — Main JavaScript
- * Handles navigation, animations, counters, carousel, FAQ, tracking modal,
+ * Handles navigation, animations, counters, FAQ, tracking & privacy modals,
  * client-side validation, and Google Sheets form submission.
  */
 
@@ -12,11 +12,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollProgress();
   initScrollReveal();
   initStatsCounter();
-  initServicePrefill();
-  initCityPills();
-  initTestimonials();
   initFaqAccordion();
   initTrackModal();
+  initPrivacyModal();
   initLeadForm();
 });
 
@@ -104,30 +102,6 @@ function initScrollProgress() {
   });
 }
 
-/* ======================== INTERACTIVE CITY PILLS ======================== */
-function initCityPills() {
-  const pickupInput = document.getElementById('pickupLocation');
-  const deliveryInput = document.getElementById('deliveryLocation');
-  const messageInput = document.getElementById('message');
-  const formContainer = document.getElementById('quote-form');
-
-  document.querySelectorAll('.city-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const city = pill.textContent.trim();
-      formContainer?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-      if (pill.classList.contains('active') && pickupInput) {
-        pickupInput.value = city;
-        pickupInput.dispatchEvent(new Event('input', { bubbles: true }));
-        setTimeout(() => deliveryInput?.focus({ preventScroll: true }), 400);
-      } else if (pill.classList.contains('soon') && messageInput) {
-        messageInput.value = `Interested in upcoming service in ${city}.`;
-        setTimeout(() => document.getElementById('fullName')?.focus({ preventScroll: true }), 400);
-      }
-    });
-  });
-}
-
 /* ======================== SCROLL REVEAL ======================== */
 function initScrollReveal() {
   const elements = document.querySelectorAll('.reveal');
@@ -158,6 +132,7 @@ function initStatsCounter() {
 
   const animateCounter = (el) => {
     const target = Number(el.dataset.target || 0);
+    const decimals = Number(el.dataset.decimals || 0);
     const suffix = el.dataset.suffix || '';
     const duration = 1400;
     const startTime = performance.now();
@@ -165,12 +140,12 @@ function initStatsCounter() {
     const step = (now) => {
       const progress = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.floor(eased * target);
-      el.textContent = current.toLocaleString() + suffix;
+      const current = eased * target;
+      el.textContent = (decimals > 0 ? current.toFixed(decimals) : Math.floor(current).toLocaleString()) + suffix;
       if (progress < 1) {
         requestAnimationFrame(step);
       } else {
-        el.textContent = target.toLocaleString() + suffix;
+        el.textContent = (decimals > 0 ? target.toFixed(decimals) : target.toLocaleString()) + suffix;
       }
     };
 
@@ -190,60 +165,6 @@ function initStatsCounter() {
   );
 
   counters.forEach((c) => observer.observe(c));
-}
-
-/* ======================== SERVICE CARD PREFILL ======================== */
-function initServicePrefill() {
-  const select = document.getElementById('parcelType');
-  document.querySelectorAll('.service-link[data-service]').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (!select) return;
-      const value = link.dataset.service;
-      if ([...select.options].some((opt) => opt.value === value)) {
-        select.value = value;
-      }
-    });
-  });
-}
-
-/* ======================== TESTIMONIALS CAROUSEL ======================== */
-function initTestimonials() {
-  const track = document.getElementById('testimonial-track');
-  const dotsContainer = document.getElementById('carousel-dots');
-  const prevBtn = document.getElementById('prev-testimonial');
-  const nextBtn = document.getElementById('next-testimonial');
-  if (!track || !dotsContainer) return;
-
-  const slides = track.querySelectorAll('.testimonial-slide');
-  let index = 0;
-  let timer;
-
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', `Go to testimonial ${i + 1}`);
-    dot.addEventListener('click', () => goTo(i));
-    dotsContainer.appendChild(dot);
-  });
-
-  const dots = dotsContainer.querySelectorAll('.carousel-dot');
-
-  const goTo = (nextIndex) => {
-    index = (nextIndex + slides.length) % slides.length;
-    track.style.transform = `translateX(-${index * 100}%)`;
-    dots.forEach((d, i) => d.classList.toggle('active', i === index));
-    restartAutoplay();
-  };
-
-  const restartAutoplay = () => {
-    clearInterval(timer);
-    timer = setInterval(() => goTo(index + 1), 5500);
-  };
-
-  prevBtn?.addEventListener('click', () => goTo(index - 1));
-  nextBtn?.addEventListener('click', () => goTo(index + 1));
-  restartAutoplay();
 }
 
 /* ======================== FAQ ACCORDION ======================== */
@@ -309,8 +230,42 @@ function initTrackModal() {
     result.innerHTML = `
       <strong>Tracking ID: ${escapeHtml(id)}</strong><br />
       Status: <em>In Transit — Out for Hub Dispatch</em><br />
-      <small>For live updates, connect your tracking API or reach us on WhatsApp.</small>
+      <small>For live tracking assistance, call or WhatsApp <a href="tel:9266041297">+91 9266041297</a>.</small>
     `;
+  });
+}
+
+/* ======================== PRIVACY POLICY MODAL ======================== */
+function initPrivacyModal() {
+  const modal = document.getElementById('privacy-modal');
+  const openBtn = document.getElementById('open-privacy-modal');
+  const closeBtn = document.getElementById('close-privacy-modal');
+  const acceptBtn = document.getElementById('accept-privacy-btn');
+  const checkbox = document.getElementById('privacyPolicy');
+
+  if (!modal || !openBtn) return;
+
+  const closeModal = () => {
+    modal.hidden = true;
+  };
+
+  openBtn.addEventListener('click', () => {
+    modal.hidden = false;
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  acceptBtn?.addEventListener('click', () => {
+    if (checkbox) {
+      checkbox.checked = true;
+      checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    closeModal();
+  });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
 }
 
@@ -321,18 +276,9 @@ function initLeadForm() {
   const feedback = document.getElementById('form-feedback');
   if (!form) return;
 
-  const dateInput = document.getElementById('deliveryDate');
-  if (dateInput) {
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const dd = String(today.getDate()).padStart(2, '0');
-    dateInput.min = `${yyyy}-${mm}-${dd}`;
-  }
-
   // Clear field error as soon as the user edits it
   form.querySelectorAll('[required]').forEach((field) => {
-    const eventName = field.tagName === 'SELECT' ? 'change' : 'input';
+    const eventName = field.tagName === 'SELECT' || field.type === 'checkbox' ? 'change' : 'input';
     field.addEventListener(eventName, () => {
       const group = field.closest('.form-group');
       const errorEl = group?.querySelector('.error-msg');
@@ -352,6 +298,7 @@ function initLeadForm() {
     setLoading(submitBtn, true);
 
     const payload = new URLSearchParams(new FormData(form));
+    payload.set('privacyPolicy', document.getElementById('privacyPolicy')?.checked ? 'Accepted' : 'No');
     payload.append('submittedAt', new Date().toISOString());
 
     // Demo fallback if Google Apps Script URL is not configured yet
@@ -361,7 +308,7 @@ function initLeadForm() {
         showFeedback(
           feedback,
           'success',
-          'Thank you! Your request has been recorded (Demo Mode — connect your Google Apps Script URL in js/main.js to save to Google Sheets).'
+          'Thank you! Your inquiry has been recorded (Demo Mode — connect your Google Apps Script URL in js/main.js to save to Google Sheets).'
         );
         form.reset();
       }, 600);
@@ -389,7 +336,7 @@ function initLeadForm() {
       showFeedback(
         feedback,
         'success',
-        'Thank you! Your shipment request has been received. Our team will contact you shortly.'
+        'Thank you! Your inquiry has been received. Our sales team will contact you shortly with customised shipping rates.'
       );
       form.reset();
     } catch (err) {
@@ -397,7 +344,7 @@ function initLeadForm() {
       showFeedback(
         feedback,
         'error',
-        'Oops! Something went wrong while submitting your request. Please try again or reach us on WhatsApp.'
+        'Oops! Something went wrong while submitting your inquiry. Please try again or WhatsApp us at +91 9266041297.'
       );
     } finally {
       setLoading(submitBtn, false);
@@ -415,12 +362,16 @@ function validateForm(form) {
     const val = field.value.trim();
     let msg = '';
 
-    if (!val) {
+    if (field.type === 'checkbox') {
+      if (!field.checked) msg = 'Please accept the Privacy Policy to continue.';
+    } else if (!val) {
       msg = 'This field is required.';
     } else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
       msg = 'Please enter a valid email address.';
-    } else if (field.type === 'tel' && val.replace(/\D/g, '').length < 8) {
-      msg = 'Please enter a valid phone number.';
+    } else if (field.type === 'tel' && val.replace(/\D/g, '').length < 10) {
+      msg = 'Please enter a valid 10-digit mobile number.';
+    } else if (field.id === 'pickupPincode' && !/^\d{6}$/.test(val)) {
+      msg = 'Please enter a valid 6-digit PIN code.';
     }
 
     if (msg) {

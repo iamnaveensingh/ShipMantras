@@ -1,11 +1,11 @@
 /**
  * Ship Mantras — Google Apps Script Web App Backend
- * Receives form submissions via POST and appends them to the active Google Sheet.
+ * Receives inquiry submissions via POST and appends them to the 'Leads' Google Sheet.
  * Optionally sends an email notification to the team.
  */
 
 const SHEET_NAME = 'Leads';
-const NOTIFY_EMAIL = ''; // Optional: e.g. 'dispatch@shipmantras.com'
+const NOTIFY_EMAIL = ''; // Optional: e.g. 'support@shipmantras.com'
 
 function doGet() {
   return ContentService
@@ -24,18 +24,15 @@ function doPost(e) {
       sheet.appendRow([
         'Timestamp',
         'Full Name',
-        'Phone',
-        'Email',
-        'Business Name',
-        'Pickup City / Pincode',
-        'Delivery City / Pincode',
-        'Service / Parcel Type',
-        'Approx. Weight',
-        'Preferred Pickup Date',
-        'Request Type',
-        'Message'
+        'Mobile Number',
+        'Email Address',
+        'Company / Business Name',
+        'Monthly Order Volume',
+        'Pickup PIN Code',
+        'Business Type / Industry',
+        'Privacy Policy Accepted'
       ]);
-      sheet.getRange(1, 1, 1, 12).setFontWeight('bold');
+      sheet.getRange(1, 1, 1, 9).setFontWeight('bold');
     }
 
     const p = e.parameter || {};
@@ -43,16 +40,13 @@ function doPost(e) {
     const row = [
       p.submittedAt || new Date().toISOString(),
       p.fullName || '',
-      p.phone || '',
+      p.mobileNumber || '',
       p.email || '',
-      p.businessName || '',
-      p.pickupLocation || '',
-      p.deliveryLocation || '',
-      p.parcelType || '',
-      p.parcelWeight || '',
-      p.deliveryDate || '',
-      p.inquiryType || '',
-      p.message || ''
+      p.companyName || '',
+      p.monthlyVolume || '',
+      p.pickupPincode || '',
+      p.businessType || '',
+      p.privacyPolicy || ''
     ];
 
     sheet.appendRow(row);
@@ -60,19 +54,16 @@ function doPost(e) {
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail({
         to: NOTIFY_EMAIL,
-        subject: `New Ship Mantras Lead: ${p.fullName || 'Customer'} (${p.inquiryType || 'Quote'})`,
+        subject: `New Ship Mantras Lead: ${p.companyName || p.fullName || 'Customer'} (${p.monthlyVolume || 'Quote'})`,
         body: [
-          `Name: ${p.fullName || '-'}`,
-          `Phone: ${p.phone || '-'}`,
+          `Full Name: ${p.fullName || '-'}`,
+          `Mobile: ${p.mobileNumber || '-'}`,
           `Email: ${p.email || '-'}`,
-          `Business: ${p.businessName || '-'}`,
-          `Pickup: ${p.pickupLocation || '-'}`,
-          `Delivery: ${p.deliveryLocation || '-'}`,
-          `Service: ${p.parcelType || '-'}`,
-          `Weight: ${p.parcelWeight || '-'}`,
-          `Preferred Date: ${p.deliveryDate || '-'}`,
-          `Request Type: ${p.inquiryType || '-'}`,
-          `Message: ${p.message || '-'}`
+          `Company / Business: ${p.companyName || '-'}`,
+          `Monthly Order Volume: ${p.monthlyVolume || '-'}`,
+          `Pickup PIN Code: ${p.pickupPincode || '-'}`,
+          `Business Type: ${p.businessType || '-'}`,
+          `Privacy Policy: ${p.privacyPolicy || '-'}`
         ].join('\n')
       });
     }

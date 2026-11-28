@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ship Mantras — Every Shipment, A Smarter Mantra</title>
-  <meta name="description" content="Ship Mantras is a fast, reliable parcel delivery and courier service. Book a pickup, get a free quote, and experience smarter shipping." />
-  <meta property="og:title" content="Ship Mantras — Every Shipment, A Smarter Mantra" />
-  <meta property="og:description" content="Fast, reliable parcel delivery for individuals and businesses. Get an instant quote or book a pickup today." />
+  <meta name="description" content="Ship Mantras is a Pan-India courier aggregation and shipping solutions platform with 10+ years of experience. Get competitive rates, smart NDR management, and expert packaging guidance." />
+  <meta property="og:title" content="Ship Mantras — Smarter Shipping. Better Business Growth." />
+  <meta property="og:description" content="Multiple courier partners on one platform, real-time tracking, smart NDR management, and customised Pan-India shipping rates." />
   <meta property="og:type" content="website" />
 
   <!-- Google Fonts -->
@@ -33,11 +33,12 @@
 
       <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
         <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
         <a href="#services" class="nav-link">Services</a>
         <a href="#why-us" class="nav-link">Why Us</a>
-        <a href="#areas" class="nav-link">Areas</a>
+        <a href="#faq" class="nav-link">FAQ</a>
         <a href="#contact" class="nav-link">Contact</a>
-        <a href="#quote-form" class="btn btn-primary nav-cta">Book a Pickup</a>
+        <a href="#quote-form" class="btn btn-primary nav-cta">Get a Quote</a>
       </nav>
 
       <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
@@ -58,33 +59,33 @@
     <div class="container hero-container">
       <div class="hero-content reveal">
         <span class="hero-badge">
-          <i class="fa-solid fa-bolt"></i> Trusted Parcel &amp; Courier Partner
+          <i class="fa-solid fa-bolt"></i> Pan-India Courier Aggregation &amp; Shipping Solutions
         </span>
-        <h1 class="hero-title">Fast. Reliable.<br />Every Time.</h1>
+        <h1 class="hero-title">Smarter Shipping.<br />Better Business Growth.</h1>
         <p class="hero-tagline">Every Shipment, A Smarter Mantra</p>
         <p class="hero-desc">
-          From urgent documents to e-commerce orders and bulk B2B freight, Ship Mantras delivers your parcels safely, affordably, and right on schedule.
+          At Ship Mantras, we don't just deliver parcels — we provide the knowledge, packaging guidance, and multi-courier strategies to reduce costs and make every shipment better.
         </p>
         <div class="hero-actions">
-          <a href="#quote-form" class="btn btn-primary btn-lg">
-            <i class="fa-solid fa-paper-plane"></i> Get a Free Quote
+          <a href="#about" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-compass"></i> Explore Solutions
           </a>
           <button type="button" class="btn btn-outline-light btn-lg" id="open-track-modal">
             <i class="fa-solid fa-location-crosshairs"></i> Track Shipment
           </button>
         </div>
         <div class="hero-trust">
-          <div class="trust-item"><i class="fa-solid fa-shield-halved"></i> Insured Parcels</div>
-          <div class="trust-item"><i class="fa-solid fa-clock"></i> On-Time Guarantee</div>
-          <div class="trust-item"><i class="fa-solid fa-headset"></i> Live Support</div>
+          <div class="trust-item"><i class="fa-solid fa-award"></i> 10+ Years Experience</div>
+          <div class="trust-item"><i class="fa-solid fa-clock"></i> ~99% On-Time</div>
+          <div class="trust-item"><i class="fa-solid fa-check-double"></i> ~99.5% First Attempt</div>
         </div>
       </div>
 
       <div class="hero-visual reveal" id="quote-form">
         <div class="form-card hero-form-card">
           <div class="hero-form-header">
-            <h3><i class="fa-solid fa-paper-plane"></i> Get a Free Quote / Book Pickup</h3>
-            <p>Fill in your shipment details for an instant callback.</p>
+            <h3><i class="fa-solid fa-paper-plane"></i> Request a Custom Shipping Quote</h3>
+            <p>Share your shipping requirements and our team will contact you with tailored rates.</p>
           </div>
           <form id="lead-form" novalidate>
             <div class="form-row">
@@ -94,8 +95,8 @@
                 <span class="error-msg"></span>
               </div>
               <div class="form-group">
-                <label for="phone">Phone Number <span class="req">*</span></label>
-                <input type="tel" id="phone" name="phone" placeholder="e.g. +91 98765 43210" required />
+                <label for="mobileNumber">Mobile Number <span class="req">*</span></label>
+                <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="e.g. 9266041297" required />
                 <span class="error-msg"></span>
               </div>
             </div>
@@ -103,71 +104,54 @@
             <div class="form-row">
               <div class="form-group">
                 <label for="email">Email Address <span class="req">*</span></label>
-                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                <input type="email" id="email" name="email" placeholder="you@company.com" required />
                 <span class="error-msg"></span>
               </div>
               <div class="form-group">
-                <label for="businessName">Business Name <span class="opt">(Optional)</span></label>
-                <input type="text" id="businessName" name="businessName" placeholder="For B2B / E-commerce" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="pickupLocation">Pickup City / Pincode <span class="req">*</span></label>
-                <input type="text" id="pickupLocation" name="pickupLocation" placeholder="e.g. New Delhi - 110001" required />
-                <span class="error-msg"></span>
-              </div>
-              <div class="form-group">
-                <label for="deliveryLocation">Delivery City / Pincode <span class="req">*</span></label>
-                <input type="text" id="deliveryLocation" name="deliveryLocation" placeholder="e.g. Mumbai - 400001" required />
+                <label for="companyName">Company / Business Name <span class="req">*</span></label>
+                <input type="text" id="companyName" name="companyName" placeholder="e.g. BloomCraft Studio" required />
                 <span class="error-msg"></span>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="parcelType">Service / Parcel Type <span class="req">*</span></label>
-                <select id="parcelType" name="parcelType" required>
-                  <option value="">Select parcel type</option>
-                  <option value="Same-Day Delivery">Same-Day Delivery</option>
-                  <option value="E-Commerce Shipping">E-Commerce Shipping</option>
-                  <option value="Bulk & B2B">Bulk &amp; B2B Logistics</option>
-                  <option value="Express Priority">Express Priority</option>
-                  <option value="Documents">Documents / Legal</option>
-                  <option value="Fragile Items">Fragile / High-Value</option>
+                <label for="monthlyVolume">Monthly Order Volume <span class="req">*</span></label>
+                <select id="monthlyVolume" name="monthlyVolume" required>
+                  <option value="">Select monthly shipments</option>
+                  <option value="1 - 50 Shipments">1 – 50 Shipments / month</option>
+                  <option value="51 - 250 Shipments">51 – 250 Shipments / month</option>
+                  <option value="251 - 1,000 Shipments">251 – 1,000 Shipments / month</option>
+                  <option value="1,001 - 5,000 Shipments">1,001 – 5,000 Shipments / month</option>
+                  <option value="5,000+ Shipments">5,000+ Shipments / month</option>
+                  <option value="Individual / Occasional">Individual / Occasional</option>
                 </select>
                 <span class="error-msg"></span>
               </div>
               <div class="form-group">
-                <label for="parcelWeight">Approx. Weight (kg)</label>
-                <input type="text" id="parcelWeight" name="parcelWeight" placeholder="e.g. 2.5 kg" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="deliveryDate">Preferred Pickup Date</label>
-                <input type="date" id="deliveryDate" name="deliveryDate" />
-              </div>
-              <div class="form-group">
-                <label for="inquiryType">Request Type</label>
-                <select id="inquiryType" name="inquiryType">
-                  <option value="Get a Quote">Get a Quote</option>
-                  <option value="Book a Pickup">Book a Pickup</option>
-                  <option value="Business Partnership">Business Partnership</option>
-                </select>
+                <label for="pickupPincode">Pickup Location PIN Code <span class="req">*</span></label>
+                <input type="text" id="pickupPincode" name="pickupPincode" placeholder="e.g. 110008" maxlength="6" inputmode="numeric" required />
+                <span class="error-msg"></span>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="message">Special Instructions / Message</label>
-              <textarea id="message" name="message" rows="2" placeholder="Dimensions, fragile handling, or recurring volume..."></textarea>
+              <label for="businessType">Describe Your Business (Type / Industry) <span class="req">*</span></label>
+              <input type="text" id="businessType" name="businessType" placeholder="e.g. D2C Apparel Brand, E-commerce Seller, SME, Individual" required />
+              <span class="error-msg"></span>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="privacyPolicy" name="privacyPolicy" required />
+                <span>I agree to the <button type="button" class="inline-link" id="open-privacy-modal">Privacy Policy</button> and authorize Ship Mantras to contact me regarding shipping solutions. <span class="req">*</span></span>
+              </label>
+              <span class="error-msg"></span>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">
-              <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> Submit Request</span>
-              <span class="btn-loader" hidden><i class="fa-solid fa-spinner fa-spin"></i> Sending...</span>
+              <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> Get a Quote</span>
+              <span class="btn-loader" hidden><i class="fa-solid fa-spinner fa-spin"></i> Submitting...</span>
             </button>
 
             <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
@@ -188,170 +172,179 @@
     <div class="container">
       <div class="stats-grid">
         <div class="stat-card reveal">
-          <div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
-          <div class="stat-number" data-target="15000" data-suffix="+">0</div>
-          <div class="stat-label">Deliveries Made</div>
-        </div>
-        <div class="stat-card reveal">
-          <div class="stat-icon"><i class="fa-solid fa-city"></i></div>
-          <div class="stat-number" data-target="25" data-suffix="+">0</div>
-          <div class="stat-label">Cities Served</div>
-        </div>
-        <div class="stat-card reveal">
-          <div class="stat-icon"><i class="fa-solid fa-face-smile"></i></div>
-          <div class="stat-number" data-target="1200" data-suffix="+">0</div>
-          <div class="stat-label">Happy Clients</div>
+          <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <div class="stat-number" data-target="10" data-suffix="+">0</div>
+          <div class="stat-label">Years of Experience</div>
         </div>
         <div class="stat-card reveal">
           <div class="stat-icon"><i class="fa-solid fa-stopwatch"></i></div>
           <div class="stat-number" data-target="99" data-suffix="%">0</div>
-          <div class="stat-label">On-Time Rate</div>
+          <div class="stat-label">On-Time Delivery Rate</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <div class="stat-number" data-target="99.5" data-decimals="1" data-suffix="%">0</div>
+          <div class="stat-label">First Attempt Delivery</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <div class="stat-text">Pan-India</div>
+          <div class="stat-label">Door-to-Door Network</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ======================== SERVICES SECTION ======================== -->
-  <section class="section" id="services">
+  <!-- ======================== ABOUT US ======================== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content reveal">
+          <span class="section-badge">About Ship Mantras</span>
+          <h2 class="section-title">More Than a Courier Aggregator</h2>
+          <p class="about-lead">
+            "At Ship Mantras, we don't just deliver parcels. We provide the knowledge, guidance and smart strategies to make every shipment better."
+          </p>
+          <p class="about-text">
+            Ship Mantras is a courier aggregation and shipping solutions platform designed to simplify logistics for businesses and individuals across India. With <strong>10+ years of industry experience</strong>, we bring multiple courier partners, competitive shipping rates, real-time tracking, and smart shipping solutions together on one platform.
+          </p>
+          <p class="about-text">
+            Our mission is to make shipping easier, smarter, and more affordable by providing not just courier services, but also the right shipping knowledge, packaging guidance, and strategies to help businesses grow.
+          </p>
+          <div class="about-mantra">
+            <i class="fa-solid fa-sparkles"></i>
+            <span><strong>Our Mantra:</strong> Smarter Shipping. Better Business Growth.</span>
+          </div>
+        </div>
+
+        <div class="about-cards reveal">
+          <div class="audience-card">
+            <h3><i class="fa-solid fa-users"></i> Who We Serve (B2B &amp; B2C)</h3>
+            <div class="audience-pills">
+              <span>D2C Brands</span>
+              <span>E-commerce Sellers</span>
+              <span>Social Media Sellers</span>
+              <span>SMEs &amp; MSMEs</span>
+              <span>Large Enterprises</span>
+              <span>Offline Retailers</span>
+              <span>Individual Customers</span>
+            </div>
+          </div>
+
+          <div class="audience-card">
+            <h3><i class="fa-solid fa-clock"></i> Flexible Delivery Timelines</h3>
+            <div class="timeline-pills">
+              <div class="timeline-item"><i class="fa-solid fa-bolt"></i> Same-Day Delivery</div>
+              <div class="timeline-item"><i class="fa-solid fa-forward"></i> Next-Day Delivery</div>
+              <div class="timeline-item"><i class="fa-solid fa-calendar-day"></i> 1–2 Days Delivery</div>
+              <div class="timeline-item"><i class="fa-solid fa-plane-departure"></i> Express Air Priority (2–3 Days)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SERVICES / WHAT WE SHIP ======================== -->
+  <section class="section section-alt" id="services">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-badge">Our Services</span>
-        <h2 class="section-title">Courier Solutions Built for Speed</h2>
+        <span class="section-badge">What We Ship</span>
+        <h2 class="section-title">Pan-India Delivery Across Categories</h2>
         <p class="section-subtitle">
-          Whether it's a single urgent document or thousands of e-commerce parcels, we have a smarter mantra for every shipment.
+          We deliver permissible items across India with tailored courier selection, air priority options, and expert packaging guidance.
         </p>
       </div>
 
       <div class="services-grid">
         <article class="service-card reveal">
-          <div class="service-icon"><i class="fa-solid fa-bolt"></i></div>
-          <h3>Same-Day Delivery</h3>
-          <p>Urgent intra-city pickups and doorstep drop-offs within hours, keeping your promises intact.</p>
-          <a href="#quote-form" class="service-link" data-service="Same-Day Delivery">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+          <div class="service-icon"><i class="fa-solid fa-file-lines"></i></div>
+          <h3>Documents</h3>
+          <p>Fast, secure, and trackable delivery for legal papers, contracts, and urgent business documents.</p>
+          <a href="#quote-form" class="service-link">Request Quote <i class="fa-solid fa-arrow-right"></i></a>
         </article>
 
         <article class="service-card reveal">
           <div class="service-icon"><i class="fa-solid fa-cart-shopping"></i></div>
-          <h3>E-Commerce Shipping</h3>
-          <p>Seamless last-mile fulfillment, COD handling, and automated tracking for online stores of all sizes.</p>
-          <a href="#quote-form" class="service-link" data-service="E-Commerce Shipping">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+          <h3>E-Commerce Products</h3>
+          <p>Built for D2C brands, online stores, and social media sellers with multi-courier rate optimization.</p>
+          <a href="#quote-form" class="service-link">Request Quote <i class="fa-solid fa-arrow-right"></i></a>
         </article>
 
         <article class="service-card reveal">
-          <div class="service-icon"><i class="fa-solid fa-warehouse"></i></div>
-          <h3>Bulk &amp; B2B Logistics</h3>
-          <p>Scheduled corporate dispatches, multi-drop routes, and dedicated account managers at volume rates.</p>
-          <a href="#quote-form" class="service-link" data-service="Bulk & B2B">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+          <div class="service-icon"><i class="fa-solid fa-wine-glass"></i></div>
+          <h3>Fragile Items</h3>
+          <p>Expert packaging guidance to minimise damage risk and avoid unnecessary dimensional-weight charges.</p>
+          <a href="#quote-form" class="service-link">Request Quote <i class="fa-solid fa-arrow-right"></i></a>
         </article>
 
         <article class="service-card reveal">
-          <div class="service-icon"><i class="fa-solid fa-plane-departure"></i></div>
-          <h3>Express Priority</h3>
-          <p>Next-day inter-city air &amp; surface priority transit with tamper-evident handling for fragile goods.</p>
-          <a href="#quote-form" class="service-link" data-service="Express Priority">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+          <div class="service-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <h3>Bulk &amp; Commercial Goods</h3>
+          <p>Reliable Pan-India B2B and enterprise freight solutions with express air and surface options.</p>
+          <a href="#quote-form" class="service-link">Request Quote <i class="fa-solid fa-arrow-right"></i></a>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ======================== WHY CHOOSE US ======================== -->
-  <section class="section section-alt" id="why-us">
+  <section class="section" id="why-us">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-badge">Why Ship Mantras</span>
-        <h2 class="section-title">The Smarter Way to Ship</h2>
+        <h2 class="section-title">Smart Strategies for Every Shipment</h2>
         <p class="section-subtitle">
-          Built around transparency, care, and speed so you never have to wonder where your parcel is.
+          Multiple courier partners, AI-powered NDR management, and practical shipping mantras on one easy-to-use platform.
         </p>
       </div>
 
       <div class="usp-grid">
         <div class="usp-card reveal">
+          <div class="usp-icon"><i class="fa-solid fa-network-wired"></i></div>
+          <div>
+            <h3>Multiple Courier Partners</h3>
+            <p>Access top courier networks on one platform with competitive, customised shipping rates.</p>
+          </div>
+        </div>
+
+        <div class="usp-card reveal">
+          <div class="usp-icon"><i class="fa-solid fa-robot"></i></div>
+          <div>
+            <h3>Smart NDR &amp; AI Calling</h3>
+            <p>Automated Non-Delivery Report (NDR) management and AI-powered calling for ~99.5% first-attempt delivery.</p>
+          </div>
+        </div>
+
+        <div class="usp-card reveal">
+          <div class="usp-icon"><i class="fa-solid fa-box-open"></i></div>
+          <div>
+            <h3>Expert Packaging Guidance</h3>
+            <p>Reduce damage risk and avoid unnecessary dimensional-weight charges with our packaging best practices.</p>
+          </div>
+        </div>
+
+        <div class="usp-card reveal">
           <div class="usp-icon"><i class="fa-solid fa-satellite-dish"></i></div>
           <div>
             <h3>Real-Time Tracking</h3>
-            <p>Live status updates from doorstep pickup to final signature, shared with both sender and recipient.</p>
+            <p>Monitor shipment location and live delivery milestones from door-to-door pickup to final drop.</p>
           </div>
         </div>
 
         <div class="usp-card reveal">
-          <div class="usp-icon"><i class="fa-solid fa-tags"></i></div>
+          <div class="usp-icon"><i class="fa-solid fa-gauge-high"></i></div>
           <div>
-            <h3>Transparent, Affordable Rates</h3>
-            <p>Upfront pricing with zero hidden surcharges—pay only for the weight and speed you need.</p>
+            <h3>User-Friendly Dashboard</h3>
+            <p>Manage orders, compare courier options, and track performance in one intuitive dashboard. Mobile app coming soon!</p>
           </div>
         </div>
 
         <div class="usp-card reveal">
-          <div class="usp-icon"><i class="fa-solid fa-box-archive"></i></div>
+          <div class="usp-icon"><i class="fa-solid fa-lightbulb"></i></div>
           <div>
-            <h3>Secure Packaging</h3>
-            <p>Careful handling with weather-resistant wraps and fragile-care protocols for delicate shipments.</p>
-          </div>
-        </div>
-
-        <div class="usp-card reveal">
-          <div class="usp-icon"><i class="fa-solid fa-headset"></i></div>
-          <div>
-            <h3>Dedicated Support</h3>
-            <p>Reach real humans quickly via phone or WhatsApp whenever you need a route change or update.</p>
-          </div>
-        </div>
-
-        <div class="usp-card reveal">
-          <div class="usp-icon"><i class="fa-solid fa-map-location-dot"></i></div>
-          <div>
-            <h3>Wide Pin-Code Coverage</h3>
-            <p>Expanding network across metro hubs and tier-2 cities with reliable partner last-mile fleets.</p>
-          </div>
-        </div>
-
-        <div class="usp-card reveal">
-          <div class="usp-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-          <div>
-            <h3>60-Second Booking</h3>
-            <p>Request a pickup or custom quote in under a minute using our streamlined online form.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================== SERVICE AREAS ======================== -->
-  <section class="section" id="areas">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-badge">Coverage</span>
-        <h2 class="section-title">Cities We Serve</h2>
-        <p class="section-subtitle">
-          Currently operating in major hubs and rapidly expanding to new corridors every month.
-        </p>
-      </div>
-
-      <div class="areas-wrapper reveal">
-        <div class="areas-group">
-          <h3><i class="fa-solid fa-circle-check text-primary"></i> Active Service Hubs</h3>
-          <div class="city-pills">
-            <span class="city-pill active">Delhi NCR</span>
-            <span class="city-pill active">Mumbai</span>
-            <span class="city-pill active">Bengaluru</span>
-            <span class="city-pill active">Hyderabad</span>
-            <span class="city-pill active">Pune</span>
-            <span class="city-pill active">Chennai</span>
-            <span class="city-pill active">Ahmedabad</span>
-            <span class="city-pill active">Jaipur</span>
-          </div>
-        </div>
-
-        <div class="areas-group">
-          <h3><i class="fa-solid fa-clock text-purple"></i> Expanding Soon</h3>
-          <div class="city-pills">
-            <span class="city-pill soon">Kolkata</span>
-            <span class="city-pill soon">Chandigarh</span>
-            <span class="city-pill soon">Lucknow</span>
-            <span class="city-pill soon">Indore</span>
-            <span class="city-pill soon">Surat</span>
-            <span class="city-pill soon">Kochi</span>
+            <h3>Dedicated Support &amp; Tips</h3>
+            <p>Practical Shipping Mantras and responsive human support to cut costs and boost delivery efficiency.</p>
           </div>
         </div>
       </div>
@@ -362,128 +355,77 @@
   <section class="section form-section">
     <div class="container cta-banner reveal">
       <div class="cta-banner-text">
-        <span class="section-badge badge-light">Ready to Ship?</span>
-        <h2>Need a Custom Rate or Bulk B2B Pickup?</h2>
-        <p>Scroll up to book your pickup in 60 seconds or chat directly with our dispatch team.</p>
+        <span class="section-badge badge-light">Business Onboarding</span>
+        <h2>Want Customised Pan-India Shipping Rates?</h2>
+        <p>Submit your monthly volume and business details — our team will recommend the best courier mix for your growth.</p>
       </div>
       <div class="cta-banner-actions">
         <a href="#quote-form" class="btn btn-primary btn-lg">
-          <i class="fa-solid fa-arrow-up"></i> Book Pickup Now
+          <i class="fa-solid fa-arrow-up"></i> Get a Quote
         </a>
-        <a href="#contact" class="btn btn-outline-light btn-lg">
-          <i class="fa-solid fa-phone"></i> Contact Support
+        <a href="tel:9266041297" class="btn btn-outline-light btn-lg">
+          <i class="fa-solid fa-phone"></i> Call 9266041297
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ======================== TESTIMONIALS ======================== -->
-  <section class="section section-alt" id="testimonials">
+  <!-- ======================== FAQ & RESTRICTED ITEMS ======================== -->
+  <section class="section section-alt" id="faq">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-badge">Testimonials</span>
-        <h2 class="section-title">Trusted by Businesses &amp; Individuals</h2>
-      </div>
-
-      <div class="testimonial-carousel reveal" id="testimonial-carousel">
-        <div class="testimonial-track" id="testimonial-track">
-          <div class="testimonial-slide">
-            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-            <p class="quote">"Ship Mantras transformed our D2C order fulfillment. Same-day pickups are always on time and our customers love the live tracking updates."</p>
-            <div class="author">
-              <strong>Riya Kapoor</strong>
-              <span>Founder, BloomCraft Studio • Delhi</span>
-            </div>
-          </div>
-
-          <div class="testimonial-slide">
-            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-            <p class="quote">"We send fragile electronics across cities every week. Zero damage in over 400 shipments and super responsive support."</p>
-            <div class="author">
-              <strong>Vikram Mehta</strong>
-              <span>Operations Lead, TechPulse • Bengaluru</span>
-            </div>
-          </div>
-
-          <div class="testimonial-slide">
-            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-            <p class="quote">"Transparent rates and fast doorstep pickup. Booking takes less than a minute and they actually deliver when they say they will."</p>
-            <div class="author">
-              <strong>Ananya Nair</strong>
-              <span>Small Business Owner • Mumbai</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="carousel-controls">
-          <button type="button" class="carousel-btn" id="prev-testimonial" aria-label="Previous testimonial">
-            <i class="fa-solid fa-chevron-left"></i>
-          </button>
-          <div class="carousel-dots" id="carousel-dots"></div>
-          <button type="button" class="carousel-btn" id="next-testimonial" aria-label="Next testimonial">
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================== FAQ ACCORDION ======================== -->
-  <section class="section" id="faq">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-badge">FAQ</span>
+        <span class="section-badge">FAQ &amp; Guidelines</span>
         <h2 class="section-title">Frequently Asked Questions</h2>
       </div>
 
       <div class="faq-list reveal" id="faq-list">
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>How do I book a parcel pickup with Ship Mantras?</span>
+            <span>What happens after I submit the Get a Quote form?</span>
             <i class="fa-solid fa-plus"></i>
           </button>
           <div class="faq-answer">
-            <p>Simply fill out the "Get a Quote / Book a Pickup" form above with your pickup and delivery pin codes, parcel type, and preferred date. Our team will confirm your pickup slot shortly.</p>
+            <p>Your inquiry is sent directly to our team. Our sales/support specialists will contact you to understand your shipping requirements, suggest suitable courier partners, and share customised rates and onboarding details.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>How can I track my shipment?</span>
+            <span>Do you offer Pan-India pickup and delivery?</span>
             <i class="fa-solid fa-plus"></i>
           </button>
           <div class="faq-answer">
-            <p>Once your parcel is picked up, you receive a unique tracking ID via SMS/email. You can also click "Track Shipment" at the top of this page to check its real-time status.</p>
+            <p>Yes! Ship Mantras provides door-to-door pickup and delivery across India, with Same-Day, Next-Day, 1–2 Day, and 2–3 Day timelines, including Express Air Services.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>How is delivery pricing calculated?</span>
+            <span>Which items are restricted or prohibited from shipping?</span>
             <i class="fa-solid fa-plus"></i>
           </button>
           <div class="faq-answer">
-            <p>Pricing depends on parcel weight/dimensions, distance between pickup and delivery pin codes, and service speed (Same-Day, Express, or Standard). B2B clients qualify for discounted volume tiers.</p>
+            <p>We cannot accept: <strong>Arms &amp; Weapons</strong> (firearms, explosives, ammunition), <strong>Chemicals &amp; Poisons</strong> (insecticides, acids, fertilizers), <strong>Fuels</strong>, <strong>Restricted Machinery</strong> (chainsaws, mining, military/defence equipment), <strong>Toxins</strong> (chemical or biological), <strong>Jewellery</strong> (precious stones, gems, ornaments), <strong>Currency</strong> (cheques, demand drafts, notes, coins), and <strong>Dry Ice</strong>.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>Do you handle fragile or high-value parcels?</span>
+            <span>How does Ship Mantras help reduce shipping costs?</span>
             <i class="fa-solid fa-plus"></i>
           </button>
           <div class="faq-answer">
-            <p>Yes! Select "Fragile / High-Value" in the booking form and mention any special handling instructions. We offer cushioned packaging and transit insurance options.</p>
+            <p>We aggregate multiple courier partners on one platform for competitive pricing, provide expert packaging guidance to avoid unnecessary dimensional-weight charges, and use Smart NDR Management &amp; AI-powered calling to boost first-attempt delivery.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>Do you support Cash on Delivery (COD) for e-commerce?</span>
+            <span>Is a Ship Mantras mobile app available?</span>
             <i class="fa-solid fa-plus"></i>
           </button>
           <div class="faq-answer">
-            <p>Yes, we offer COD collection and fast remittance cycles for registered e-commerce sellers and D2C brands.</p>
+            <p>Our mobile application is planned and will be launching soon! In the meantime, you can track shipments and manage inquiries seamlessly on our web platform.</p>
           </div>
         </div>
       </div>
@@ -491,33 +433,33 @@
   </section>
 
   <!-- ======================== CONTACT SECTION ======================== -->
-  <section class="section section-alt" id="contact">
+  <section class="section" id="contact">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-badge">Contact Us</span>
-        <h2 class="section-title">We're Here to Help</h2>
+        <h2 class="section-title">Connect With Ship Mantras</h2>
       </div>
 
       <div class="contact-grid">
         <div class="contact-card reveal">
           <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
           <h3>Head Office</h3>
-          <p>123 Logistics Hub, Sector 18<br />New Delhi, 110001</p>
+          <p>S Block, West Patel Nagar<br />New Delhi – 110008, India</p>
         </div>
 
         <div class="contact-card reveal">
           <div class="contact-icon"><i class="fa-solid fa-phone-volume"></i></div>
-          <h3>Call or Email</h3>
+          <h3>Phone &amp; WhatsApp</h3>
           <p>
-            <a href="tel:+919876543210">+91 98765 43210</a><br />
-            <a href="mailto:support@shipmantras.com">support@shipmantras.com</a>
+            <a href="tel:9266041297">+91 9266041297</a><br />
+            <span>Website: <a href="https://www.shipmantras.com" target="_blank" rel="noopener noreferrer">www.shipmantras.com</a></span>
           </p>
         </div>
 
         <div class="contact-card reveal">
           <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
-          <h3>Operating Hours</h3>
-          <p>Monday – Saturday: 8:00 AM – 9:00 PM<br />Sunday: Express Support Only</p>
+          <h3>Working Hours</h3>
+          <p>Monday – Saturday<br />10:00 AM – 6:30 PM</p>
         </div>
       </div>
     </div>
@@ -531,12 +473,12 @@
           <img src="assets/logo.jpg" alt="Ship Mantras" class="footer-logo" />
           <span>SHIP MANTRAS</span>
         </div>
-        <p>Every Shipment, A Smarter Mantra. Fast, insured, and transparent parcel delivery for individuals and businesses.</p>
+        <p>Every Shipment, A Smarter Mantra. Pan-India courier aggregation, packaging guidance, and smart logistics solutions.</p>
         <div class="social-links">
-          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#contact" aria-label="Instagram (Coming Soon)" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#contact" aria-label="Facebook (Coming Soon)" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#contact" aria-label="LinkedIn (Coming Soon)" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#contact" aria-label="YouTube (Coming Soon)" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
         </div>
       </div>
 
@@ -544,27 +486,27 @@
         <h4>Quick Links</h4>
         <ul>
           <li><a href="#home">Home</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#why-us">Why Us</a></li>
-          <li><a href="#areas">Service Areas</a></li>
-          <li><a href="#quote-form">Get a Quote</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">What We Ship</a></li>
+          <li><a href="#why-us">Why Ship Mantras</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Services</h4>
+        <h4>Get Started</h4>
         <ul>
-          <li><a href="#quote-form">Same-Day Delivery</a></li>
-          <li><a href="#quote-form">E-Commerce Shipping</a></li>
-          <li><a href="#quote-form">Bulk &amp; B2B Logistics</a></li>
-          <li><a href="#quote-form">Express Priority</a></li>
+          <li><a href="#quote-form">Get a Quote</a></li>
+          <li><a href="tel:9266041297">Call +91 9266041297</a></li>
+          <li><a href="https://wa.me/919266041297" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a></li>
+          <li><a href="#contact">Head Office</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
       <div class="container">
-        <p>&copy; 2026 Ship Mantras. All rights reserved.</p>
+        <p>&copy; 2026 Ship Mantras (www.shipmantras.com). All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -576,7 +518,7 @@
 
   <!-- ======================== FLOATING WHATSAPP ======================== -->
   <a
-    href="https://wa.me/919876543210?text=Hi%20Ship%20Mantras%2C%20I%20would%20like%20to%20inquire%20about%20a%20parcel%20delivery."
+    href="https://wa.me/919266041297?text=Hi%20Ship%20Mantras%2C%20I%20would%20like%20to%20inquire%20about%20shipping%20services%20and%20rates."
     class="whatsapp-float"
     target="_blank"
     rel="noopener noreferrer"
@@ -592,12 +534,26 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
       <h3 id="track-modal-title"><i class="fa-solid fa-box-open"></i> Track Your Shipment</h3>
-      <p class="modal-sub">Enter your Ship Mantras Tracking ID (e.g. <code>SM-10429</code>) to check live status.</p>
+      <p class="modal-sub">Enter your Ship Mantras Tracking ID to check live delivery status and location.</p>
       <form id="track-form" class="track-form">
         <input type="text" id="tracking-id-input" placeholder="Enter Tracking ID (e.g. SM-10429)" required />
         <button type="submit" class="btn btn-primary">Track</button>
       </form>
       <div id="track-result" class="track-result" hidden></div>
+    </div>
+  </div>
+
+  <!-- ======================== PRIVACY POLICY MODAL ======================== -->
+  <div class="modal-backdrop" id="privacy-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+      <button type="button" class="modal-close" id="close-privacy-modal" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 id="privacy-modal-title"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</h3>
+      <p class="modal-sub">
+        Ship Mantras collects your contact and business shipping details solely to respond to your quotation request, recommend suitable courier partners, and onboard your account. We never sell or share your data with unauthorised third parties.
+      </p>
+      <button type="button" class="btn btn-primary btn-block" id="accept-privacy-btn">Got It</button>
     </div>
   </div>
 
