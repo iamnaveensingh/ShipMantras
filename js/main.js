@@ -63,17 +63,16 @@ function highlightActiveSection(links) {
     return;
   }
 
+  const sectionIds = ['#home', '#about', '#services', '#why-us', '#faq', '#contact'];
   let activeId = '#home';
 
-  links.forEach((link) => {
-    const targetId = link.getAttribute('href');
-    if (!targetId || !targetId.startsWith('#') || targetId === '#quote-form') return;
-    const section = document.querySelector(targetId);
+  sectionIds.forEach((id) => {
+    const section = document.querySelector(id);
     if (!section) return;
 
     const top = section.getBoundingClientRect().top + window.scrollY;
     if (scrollPos >= top) {
-      activeId = targetId;
+      activeId = id;
     }
   });
 

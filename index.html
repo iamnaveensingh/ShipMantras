@@ -27,18 +27,20 @@
   <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#home" class="nav-brand">
-        <img src="assets/logo.jpg" alt="Ship Mantras Logo" class="nav-logo" />
-        <span class="nav-brand-text">SHIP <span>MANTRAS</span></span>
+        <img src="assets/logo-horizontal.png" alt="Ship Mantras Logo" class="nav-logo" />
       </a>
 
+      <div class="nav-mantra" aria-label="Brand Mantra">
+        <span class="mantra-main">PACK. SHIP. REPEAT.</span>
+        <span class="mantra-sub">THAT'S THE MANTRA.</span>
+      </div>
+
       <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#why-us" class="nav-link">Why Us</a>
-        <a href="#faq" class="nav-link">FAQ</a>
-        <a href="#contact" class="nav-link">Contact</a>
-        <a href="#quote-form" class="btn btn-primary nav-cta">Get a Quote</a>
+        <a href="#home" class="nav-link active">HOME</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#services" class="nav-link">SERVICES</a>
+        <a href="#why-us" class="nav-link">WHY US</a>
+        <a href="#contact" class="btn btn-primary nav-cta">CONTACT US</a>
       </nav>
 
       <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
@@ -51,126 +53,125 @@
 
   <!-- ======================== HERO SECTION ======================== -->
   <section class="hero" id="home">
-    <div class="hero-bg-shapes" aria-hidden="true">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
+    <div class="hero-bg-accents" aria-hidden="true">
+      <!-- Bottom-left soft blurred geometric parcel glow -->
+      <div class="hero-accent-left"></div>
+      <!-- Top-right tilted blurred 3D parcel cube silhouette -->
+      <svg class="hero-accent-right" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M130 16L236 74V186L130 244L24 186V74L130 16Z" fill="url(#cubeAccentGrad)" />
+        <path d="M130 16L236 74L130 132L24 74L130 16Z" fill="#3B82F6" fill-opacity="0.7" />
+        <path d="M130 132V244L236 186V74L130 132Z" fill="#1D4ED8" fill-opacity="0.85" />
+        <path d="M84 41L190 99V136L164 122V86L58 28L84 41Z" fill="#FFFFFF" fill-opacity="0.35" />
+        <defs>
+          <linearGradient id="cubeAccentGrad" x1="24" y1="16" x2="236" y2="244" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2463EB" />
+            <stop offset="1" stop-color="#4F46E5" />
+          </linearGradient>
+        </defs>
+      </svg>
     </div>
 
     <div class="container hero-container">
       <div class="hero-content reveal">
-        <span class="hero-badge">
-          <i class="fa-solid fa-bolt"></i> Pan-India Courier Aggregation &amp; Shipping Solutions
-        </span>
-        <h1 class="hero-title">Smarter Shipping.<br />Better Business Growth.</h1>
-        <p class="hero-tagline">Every Shipment, A Smarter Mantra</p>
-        <p class="hero-desc">
-          At Ship Mantras, we don't just deliver parcels — we provide the knowledge, packaging guidance, and multi-courier strategies to reduce costs and make every shipment better.
-        </p>
-        <div class="hero-actions">
-          <a href="#about" class="btn btn-primary btn-lg">
-            <i class="fa-solid fa-compass"></i> Explore Solutions
-          </a>
-          <button type="button" class="btn btn-outline-light btn-lg" id="open-track-modal">
+        <h1 class="hero-title-stacked">
+          <span class="line-light">Smarter</span>
+          <span class="line-bold">SHIPPING.</span>
+          <span class="line-light">better business</span>
+          <span class="line-gradient">GROWTH</span>
+        </h1>
+        <div class="hero-track-wrap">
+          <button type="button" class="btn-track-minimal" id="open-track-modal">
             <i class="fa-solid fa-location-crosshairs"></i> Track Shipment
           </button>
-        </div>
-        <div class="hero-trust">
-          <div class="trust-item"><i class="fa-solid fa-award"></i> 10+ Years Experience</div>
-          <div class="trust-item"><i class="fa-solid fa-clock"></i> ~99% On-Time</div>
-          <div class="trust-item"><i class="fa-solid fa-check-double"></i> ~99.5% First Attempt</div>
         </div>
       </div>
 
       <div class="hero-visual reveal" id="quote-form">
-        <div class="form-card hero-form-card">
-          <div class="hero-form-header">
-            <h3><i class="fa-solid fa-paper-plane"></i> Request a Custom Shipping Quote</h3>
-            <p>Share your shipping requirements and our team will contact you with tailored rates.</p>
-          </div>
-          <form id="lead-form" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="fullName">Name <span class="req">*</span></label>
-                <input type="text" id="fullName" name="fullName" placeholder="e.g. Aarav Sharma" required />
-                <span class="error-msg"></span>
-              </div>
-              <div class="form-group">
-                <label for="mobileNumber">Mobile Number <span class="req">*</span></label>
-                <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="e.g. 9266041297" required />
-                <span class="error-msg"></span>
-              </div>
+        <div class="hero-form-frame">
+          <div class="form-card hero-form-card">
+            <div class="hero-form-header">
+              <h3><i class="fa-solid fa-paper-plane"></i> Request a Custom Shipping Quote</h3>
+              <p>Share your shipping requirements and our team will contact you with tailored rates.</p>
             </div>
+            <form id="lead-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fullName">Name <span class="req">*</span></label>
+                  <input type="text" id="fullName" name="fullName" placeholder="e.g. Aarav Sharma" required />
+                  <span class="error-msg"></span>
+                </div>
+                <div class="form-group">
+                  <label for="mobileNumber">Mobile Number <span class="req">*</span></label>
+                  <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="e.g. 9266041297" required />
+                  <span class="error-msg"></span>
+                </div>
+              </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="email">Email Address <span class="req">*</span></label>
-                <input type="email" id="email" name="email" placeholder="you@company.com" required />
-                <span class="error-msg"></span>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email Address <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="you@company.com" required />
+                  <span class="error-msg"></span>
+                </div>
+                <div class="form-group">
+                  <label for="companyName">Company Name <span class="req">*</span></label>
+                  <input type="text" id="companyName" name="companyName" placeholder="e.g. BloomCraft Studio" required />
+                  <span class="error-msg"></span>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="companyName">Company Name <span class="req">*</span></label>
-                <input type="text" id="companyName" name="companyName" placeholder="e.g. BloomCraft Studio" required />
-                <span class="error-msg"></span>
-              </div>
-            </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="pickupPincode">Pickup Pincode <span class="req">*</span></label>
-                <input type="text" id="pickupPincode" name="pickupPincode" placeholder="e.g. 110008" maxlength="6" inputmode="numeric" required />
-                <span class="error-msg"></span>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pickupPincode">Pickup Pincode <span class="req">*</span></label>
+                  <input type="text" id="pickupPincode" name="pickupPincode" placeholder="e.g. 110008" maxlength="6" inputmode="numeric" required />
+                  <span class="error-msg"></span>
+                </div>
+                <div class="form-group">
+                  <label for="monthlyVolume">Monthly Order Count <span class="req">*</span></label>
+                  <select id="monthlyVolume" name="monthlyVolume" required>
+                    <option value="">Select monthly order count</option>
+                    <option value="1 - 50 Orders">1 – 50 Orders / month</option>
+                    <option value="51 - 250 Orders">51 – 250 Orders / month</option>
+                    <option value="251 - 1,000 Orders">251 – 1,000 Orders / month</option>
+                    <option value="1,001 - 5,000 Orders">1,001 – 5,000 Orders / month</option>
+                    <option value="5,000+ Orders">5,000+ Orders / month</option>
+                  </select>
+                  <span class="error-msg"></span>
+                </div>
               </div>
+
               <div class="form-group">
-                <label for="monthlyVolume">Monthly Order Count <span class="req">*</span></label>
-                <select id="monthlyVolume" name="monthlyVolume" required>
-                  <option value="">Select monthly order count</option>
-                  <option value="1 - 50 Orders">1 – 50 Orders / month</option>
-                  <option value="51 - 250 Orders">51 – 250 Orders / month</option>
-                  <option value="251 - 1,000 Orders">251 – 1,000 Orders / month</option>
-                  <option value="1,001 - 5,000 Orders">1,001 – 5,000 Orders / month</option>
-                  <option value="5,000+ Orders">5,000+ Orders / month</option>
+                <label for="businessType">Business Description <span class="req">*</span></label>
+                <select id="businessType" name="businessType" required>
+                  <option value="">Select business type</option>
+                  <option value="D2C/Online Brand">D2C/Online Brand</option>
+                  <option value="E-commerce Brand (Amazon/Flipkart/Marketplace)">E-commerce Brand (Amazon/Flipkart/Marketplace)</option>
+                  <option value="Omnichannel">Omnichannel</option>
+                  <option value="Retailer/Physical store">Retailer/Physical store</option>
+                  <option value="B2B/Wholesaler">B2B/Wholesaler</option>
+                  <option value="Manufacturer">Manufacturer</option>
                 </select>
                 <span class="error-msg"></span>
               </div>
-            </div>
 
-            <div class="form-group">
-              <label for="businessType">Business Description <span class="req">*</span></label>
-              <select id="businessType" name="businessType" required>
-                <option value="">Select business type</option>
-                <option value="D2C/Online Brand">D2C/Online Brand</option>
-                <option value="E-commerce Brand (Amazon/Flipkart/Marketplace)">E-commerce Brand (Amazon/Flipkart/Marketplace)</option>
-                <option value="Omnichannel">Omnichannel</option>
-                <option value="Retailer/Physical store">Retailer/Physical store</option>
-                <option value="B2B/Wholesaler">B2B/Wholesaler</option>
-                <option value="Manufacturer">Manufacturer</option>
-              </select>
-              <span class="error-msg"></span>
-            </div>
+              <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="privacyPolicy" name="privacyPolicy" required />
+                  <span>I agree to the <button type="button" class="inline-link" id="open-privacy-modal">Privacy Policy</button> and authorize Ship Mantras to contact me regarding shipping solutions. <span class="req">*</span></span>
+                </label>
+                <span class="error-msg"></span>
+              </div>
 
-            <div class="form-group checkbox-group">
-              <label class="checkbox-label">
-                <input type="checkbox" id="privacyPolicy" name="privacyPolicy" required />
-                <span>I agree to the <button type="button" class="inline-link" id="open-privacy-modal">Privacy Policy</button> and authorize Ship Mantras to contact me regarding shipping solutions. <span class="req">*</span></span>
-              </label>
-              <span class="error-msg"></span>
-            </div>
+              <button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">
+                <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> Get a Quote</span>
+                <span class="btn-loader" hidden><i class="fa-solid fa-spinner fa-spin"></i> Submitting...</span>
+              </button>
 
-            <button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">
-              <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> Get a Quote</span>
-              <span class="btn-loader" hidden><i class="fa-solid fa-spinner fa-spin"></i> Submitting...</span>
-            </button>
-
-            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
-          </form>
+              <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
         </div>
       </div>
-    </div>
-
-    <div class="hero-wave" aria-hidden="true">
-      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-        <path d="M0,40 C360,95 1080,-15 1440,50 L1440,90 L0,90 Z" fill="#F8FAFC" />
-      </svg>
     </div>
   </section>
 
@@ -477,8 +478,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <div class="footer-logo-wrap">
-          <img src="assets/logo.jpg" alt="Ship Mantras" class="footer-logo" />
-          <span>SHIP MANTRAS</span>
+          <img src="assets/logo-horizontal.png" alt="Ship Mantras" class="footer-logo footer-logo-pill" />
         </div>
         <p>Every Shipment, A Smarter Mantra. Pan-India courier aggregation, packaging guidance, and smart logistics solutions.</p>
         <div class="social-links">
