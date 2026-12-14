@@ -1,10 +1,10 @@
 /**
  * Ship Mantras — Main JavaScript
- * Handles navigation, animations, counters, FAQ, tracking & privacy modals,
- * client-side validation, and Google Sheets form submission.
+ * Handles navigation, scroll progress, reveal animations, counters,
+ * hero Quote/Track tabs, Why Choose pillar filters, FAQ accordions,
+ * validation, and Google Sheets form submission.
  */
 
-// TODO: Replace this with your deployed Google Apps Script Web App URL
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyq6_apR6CD64dysPqsfYA1MIZT_gfmC3oLmWzCQeXrpuakKkwmhzBMlX2D3RBzTXwQJg/exec';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,9 +12,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollProgress();
   initScrollReveal();
   initStatsCounter();
+  initHeroCardTabs();
+  initInlineTracker();
+  initWhyChooseFilter();
   initFaqAccordion();
-  initTrackModal();
-  initPrivacyModal();
   initLeadForm();
 });
 
@@ -25,9 +26,15 @@ function initNavbar() {
   const navLinks = document.getElementById('nav-links');
   const links = document.querySelectorAll('.nav-link');
 
+  if (!navbar || !hamburger || !navLinks) return;
+
+  const isLandingPage = Boolean(document.getElementById('home'));
+
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 20);
-    highlightActiveSection(links);
+    if (isLandingPage) {
+      highlightActiveSection(links);
+    }
   });
 
   const closeMenu = () => {
@@ -55,15 +62,6 @@ function initNavbar() {
       closeMenu();
     }
   });
-
-  document.querySelectorAll('a[href="#quote-form"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const nameInput = document.getElementById('fullName');
-      if (nameInput) {
-        setTimeout(() => nameInput.focus({ preventScroll: true }), 350);
-      }
-    });
-  });
 }
 
 function highlightActiveSection(links) {
@@ -77,7 +75,7 @@ function highlightActiveSection(links) {
     return;
   }
 
-  const sectionIds = ['#home', '#about', '#services', '#why-us', '#faq', '#contact'];
+  const sectionIds = ['#home', '#about', '#who-we-serve', '#services', '#why-us', '#faq', '#contact'];
   let activeId = '#home';
 
   sectionIds.forEach((id) => {
@@ -86,7 +84,7 @@ function highlightActiveSection(links) {
 
     const top = section.getBoundingClientRect().top + window.scrollY;
     if (scrollPos >= top) {
-      activeId = id;
+      activeId = id === '#services' ? '#who-we-serve' : id;
     }
   });
 
@@ -118,6 +116,8 @@ function initScrollProgress() {
 /* ======================== SCROLL REVEAL ======================== */
 function initScrollReveal() {
   const elements = document.querySelectorAll('.reveal');
+  if (!elements.length) return;
+
   if (!('IntersectionObserver' in window)) {
     elements.forEach((el) => el.classList.add('visible'));
     return;
@@ -132,7 +132,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.01, rootMargin: '0px 0px 100px 0px' }
   );
 
   elements.forEach((el) => observer.observe(el));
@@ -180,9 +180,101 @@ function initStatsCounter() {
   counters.forEach((c) => observer.observe(c));
 }
 
+/* ======================== HERO 2-TAB SWITCHER ======================== */
+function initHeroCardTabs() {
+  const tabBtns = document.querySelectorAll('.hero-tab-btn');
+  const tabPanels = document.querySelectorAll('.hero-tab-panel');
+  if (!tabBtns.length || !tabPanels.length) return;
+
+  const switchTab = (targetName) => {
+    tabBtns.forEach((btn) => {
+      const isMatch = btn.dataset.tab === targetName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+
+    tabPanels.forEach((panel) => {
+      const isMatch = panel.id === `tab-panel-${targetName}`;
+      panel.classList.toggle('active', isMatch);
+      panel.hidden = !isMatch;
+    });
+  };
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      switchTab(btn.dataset.tab);
+      if (btn.dataset.tab === 'track') {
+        document.getElementById('inline-tracking-id')?.focus();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-jump-quote="true"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      switchTab('quote');
+      const nameInput = document.getElementById('fullName');
+      if (nameInput) {
+        setTimeout(() => nameInput.focus({ preventScroll: true }), 400);
+      }
+    });
+  });
+}
+
+/* ======================== INLINE TRACK YOUR ORDER ======================== */
+function initInlineTracker() {
+  const trackForm = document.getElementById('inline-track-form');
+  const input = document.getElementById('inline-tracking-id');
+  const result = document.getElementById('inline-track-result');
+  if (!trackForm || !input || !result) return;
+
+  trackForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = input.value.trim().toUpperCase();
+    if (!id) {
+      input.focus();
+      return;
+    }
+
+    result.hidden = false;
+    result.innerHTML = `
+      <div class="track-status-head">
+        <strong>Tracking ID: ${escapeHtml(id)}</strong>
+        <span class="track-pill">In Transit</span>
+      </div>
+      <p class="track-status-copy">Shipment is currently processed via the Ship Mantras network. Live tracking milestones and ePOD updates are visible in your Ship Mantras dashboard.</p>
+      <small>Need live support on this AWB? Call or WhatsApp <a href="tel:9266041297" class="inline-link">+91 9266041297</a>.</small>
+    `;
+  });
+}
+
+/* ======================== WHY CHOOSE 4-PILLAR FILTER ======================== */
+function initWhyChooseFilter() {
+  const filterBtns = document.querySelectorAll('.filter-pill');
+  const bands = document.querySelectorAll('.pillar-band');
+  if (!filterBtns.length || !bands.length) return;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.pillar;
+
+      filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+
+      bands.forEach((band) => {
+        const show = target === 'all' || band.dataset.pillar === target;
+        band.hidden = !show;
+        if (show) {
+          band.classList.add('visible');
+        }
+      });
+    });
+  });
+}
+
 /* ======================== FAQ ACCORDION ======================== */
 function initFaqAccordion() {
   const items = document.querySelectorAll('.faq-item');
+  if (!items.length) return;
+
   items.forEach((item) => {
     const btn = item.querySelector('.faq-question');
     const answer = item.querySelector('.faq-answer');
@@ -205,83 +297,6 @@ function initFaqAccordion() {
   });
 }
 
-/* ======================== TRACK SHIPMENT MODAL ======================== */
-function initTrackModal() {
-  const modal = document.getElementById('track-modal');
-  const openBtn = document.getElementById('open-track-modal');
-  const closeBtn = document.getElementById('close-track-modal');
-  const trackForm = document.getElementById('track-form');
-  const input = document.getElementById('tracking-id-input');
-  const result = document.getElementById('track-result');
-
-  if (!modal || !openBtn) return;
-
-  const openModal = () => {
-    modal.hidden = false;
-    input.focus();
-  };
-
-  const closeModal = () => {
-    modal.hidden = true;
-  };
-
-  openBtn.addEventListener('click', openModal);
-  closeBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
-  });
-
-  trackForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const id = input.value.trim().toUpperCase();
-    if (!id) return;
-
-    result.hidden = false;
-    result.innerHTML = `
-      <strong>Tracking ID: ${escapeHtml(id)}</strong><br />
-      Status: <em>In Transit — Out for Hub Dispatch</em><br />
-      <small>For live tracking assistance, call or WhatsApp <a href="tel:9266041297">+91 9266041297</a>.</small>
-    `;
-  });
-}
-
-/* ======================== PRIVACY POLICY MODAL ======================== */
-function initPrivacyModal() {
-  const modal = document.getElementById('privacy-modal');
-  const openBtn = document.getElementById('open-privacy-modal');
-  const closeBtn = document.getElementById('close-privacy-modal');
-  const acceptBtn = document.getElementById('accept-privacy-btn');
-  const checkbox = document.getElementById('privacyPolicy');
-
-  if (!modal || !openBtn) return;
-
-  const closeModal = () => {
-    modal.hidden = true;
-  };
-
-  openBtn.addEventListener('click', () => {
-    modal.hidden = false;
-  });
-
-  closeBtn?.addEventListener('click', closeModal);
-  acceptBtn?.addEventListener('click', () => {
-    if (checkbox) {
-      checkbox.checked = true;
-      checkbox.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    closeModal();
-  });
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
-  });
-}
-
 /* ======================== LEAD CAPTURE FORM ======================== */
 function initLeadForm() {
   const form = document.getElementById('lead-form');
@@ -289,7 +304,6 @@ function initLeadForm() {
   const feedback = document.getElementById('form-feedback');
   if (!form) return;
 
-  // Clear field error as soon as the user edits it
   form.querySelectorAll('[required]').forEach((field) => {
     const eventName = field.tagName === 'SELECT' || field.type === 'checkbox' ? 'change' : 'input';
     field.addEventListener(eventName, () => {
@@ -314,14 +328,13 @@ function initLeadForm() {
     payload.set('privacyPolicy', document.getElementById('privacyPolicy')?.checked ? 'Accepted' : 'No');
     payload.append('submittedAt', new Date().toISOString());
 
-    // Demo fallback if Google Apps Script URL is not configured yet
     if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
       setTimeout(() => {
         setLoading(submitBtn, false);
         showFeedback(
           feedback,
           'success',
-          'Thank you! Your inquiry has been recorded (Demo Mode — connect your Google Apps Script URL in js/main.js to save to Google Sheets).'
+          'Thank you! Your inquiry has been recorded (Demo Mode).'
         );
         form.reset();
       }, 600);
@@ -376,7 +389,7 @@ function validateForm(form) {
     let msg = '';
 
     if (field.type === 'checkbox') {
-      if (!field.checked) msg = 'Please accept the Privacy Policy to continue.';
+      if (!field.checked) msg = 'Please accept the Privacy Policy & Terms to continue.';
     } else if (!val) {
       msg = 'This field is required.';
     } else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
