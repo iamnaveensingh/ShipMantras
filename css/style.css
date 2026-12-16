@@ -939,15 +939,15 @@ img {
 /* ======================== CONTACT ======================== */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: 0.95fr 1fr 1.25fr 0.9fr;
+  gap: 20px;
 }
 
 .contact-card {
   background: var(--bg-white);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 30px 24px;
+  padding: 28px 18px;
   text-align: center;
   box-shadow: var(--shadow-sm);
 }
@@ -977,6 +977,34 @@ img {
 
 .contact-card a:hover {
   color: var(--royal-blue);
+}
+
+.contact-email-list {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  text-align: left;
+  font-size: 0.81rem;
+}
+
+.contact-email-list li {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.contact-email-list li span {
+  font-weight: 600;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.contact-email-list li a {
+  font-size: 0.81rem;
+  white-space: nowrap;
 }
 
 /* ======================== FOOTER ======================== */
@@ -1361,7 +1389,7 @@ img {
 
   .footer { padding-top: 44px; }
   .footer-grid { gap: 28px; padding-bottom: 32px; }
-  .footer-bottom { padding: 18px 0 120px; }
+  .footer-bottom { padding: 18px 0 136px; }
 }
 
 @media (max-width: 480px) {
@@ -2349,6 +2377,10 @@ img {
     grid-template-columns: 1fr;
   }
 
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .pillar-body.reverse .pillar-visual {
     order: 0;
   }
@@ -2356,8 +2388,14 @@ img {
 
 @media (max-width: 768px) {
   .who-serve-grid,
-  .pillar-features {
+  .pillar-features,
+  .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact-email-list {
+    max-width: 280px;
+    margin: 0 auto;
   }
 
   .who-card:nth-child(5) {
