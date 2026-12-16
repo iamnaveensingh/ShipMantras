@@ -939,7 +939,7 @@ img {
 /* ======================== CONTACT ======================== */
 .contact-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1fr 1.25fr 0.9fr;
+  grid-template-columns: 1fr 1fr 1.15fr 0.95fr;
   gap: 20px;
 }
 
@@ -983,8 +983,10 @@ img {
   list-style: none;
   display: grid;
   gap: 7px;
+  max-width: 245px;
+  margin: 0 auto;
   text-align: left;
-  font-size: 0.81rem;
+  font-size: 0.85rem;
 }
 
 .contact-email-list li {
@@ -1003,7 +1005,7 @@ img {
 }
 
 .contact-email-list li a {
-  font-size: 0.81rem;
+  font-size: 0.85rem;
   white-space: nowrap;
 }
 
