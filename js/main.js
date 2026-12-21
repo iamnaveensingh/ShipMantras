@@ -248,25 +248,48 @@ function initInlineTracker() {
   });
 }
 
-/* ======================== WHY CHOOSE 4-PILLAR FILTER ======================== */
+/* ======================== WHY CHOOSE 4-PILLAR FILTER & EXPLORE TOGGLES ======================== */
 function initWhyChooseFilter() {
   const filterBtns = document.querySelectorAll('.filter-pill');
   const bands = document.querySelectorAll('.pillar-band');
-  if (!filterBtns.length || !bands.length) return;
+  const exploreBtns = document.querySelectorAll('.btn-explore-pillar');
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.pillar;
+  if (filterBtns.length && bands.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.pillar;
 
-      filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
 
-      bands.forEach((band) => {
-        const show = target === 'all' || band.dataset.pillar === target;
-        band.hidden = !show;
-        if (show) {
-          band.classList.add('visible');
-        }
+        bands.forEach((band) => {
+          const show = target === 'all' || band.dataset.pillar === target;
+          band.hidden = !show;
+          if (show) {
+            band.classList.add('visible');
+          }
+        });
       });
+    });
+  }
+
+  exploreBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('aria-controls');
+      const extraPanel = targetId ? document.getElementById(targetId) : null;
+      if (!extraPanel) return;
+
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const defaultLabel = btn.dataset.labelCollapsed || 'View All Features';
+      const expandedLabel = btn.dataset.labelExpanded || 'Show Less';
+      const labelSpan = btn.querySelector('.explore-label');
+
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      btn.classList.toggle('expanded', !isExpanded);
+      extraPanel.hidden = isExpanded;
+
+      if (labelSpan) {
+        labelSpan.textContent = isExpanded ? defaultLabel : expandedLabel;
+      }
     });
   });
 }
