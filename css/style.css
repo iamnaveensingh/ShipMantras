@@ -477,7 +477,8 @@ img {
   font-size: 1.3rem;
 }
 
-.stat-number {
+.stat-number,
+.stat-text {
   font-family: 'Poppins', sans-serif;
   font-size: 2rem;
   font-weight: 800;
@@ -1452,15 +1453,6 @@ img {
   .stat-card { padding: 18px 12px; }
   .stat-number,
   .stat-text { font-size: 1.5rem; }
-
-  .about-lead { font-size: 0.96rem; padding: 12px 14px; }
-  .about-mantra {
-    display: flex;
-    border-radius: 14px;
-    align-items: flex-start;
-    padding: 12px 14px;
-  }
-  .audience-card { padding: 18px 16px; }
 
   .service-card,
   .usp-card,
