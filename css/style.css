@@ -2699,3 +2699,101 @@ img {
     padding: 20px 16px;
   }
 }
+
+/* ======================== V3 DEVICE POLISH ======================== */
+/* Touch devices of any width: no iOS focus zoom, comfortable tap targets */
+@media (hover: none) and (pointer: coarse), (max-width: 768px) {
+  .form-group input:not([type="checkbox"]),
+  .form-group select,
+  .form-group textarea,
+  .hero-form-card .form-group input:not([type="checkbox"]),
+  .hero-form-card .form-group select,
+  .track-form input {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+
+  .service-link,
+  .legal-back,
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer-col ul { gap: 0; }
+
+  .social-links a {
+    width: 44px;
+    height: 44px;
+  }
+
+  .filter-pill,
+  .btn-explore-pillar,
+  .hero-tab-btn { min-height: 44px; }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    margin-right: -10px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Menu stays reachable on short (landscape) screens */
+  .nav-links {
+    max-height: calc(100vh - 68px);
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .nav-links { gap: 6px; }
+}
+
+/* Large phones in landscape and tablets: use the available width */
+@media (min-width: 600px) and (max-width: 768px) {
+  .hero-form-card .form-row,
+  .who-serve-grid,
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .who-card:nth-child(5) {
+    grid-column: span 2;
+    max-width: calc(50% - 12px);
+    justify-self: center;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .pillar-body { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+  .pillar-body.reverse { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
+  .pillar-body.reverse .pillar-visual { order: 2; }
+  .pillar-extra-features { grid-template-columns: 1fr; }
+}
+
+/* Phones */
+@media (max-width: 599px) {
+  .form-row { gap: 0; }
+
+  .hero-tab-btn {
+    font-size: 0.78rem;
+    padding: 9px 4px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-tab-btn { font-size: 0.72rem; }
+}
