@@ -1,7 +1,7 @@
 /**
- * Ship Mantras — Main JavaScript
+ * ShipMantras — Main JavaScript
  * Handles navigation, scroll progress, reveal animations, counters,
- * hero Quote/Track tabs, Why Choose pillar filters, FAQ accordions,
+ * hero Sign Up / Track tabs, Why Choose pillar filters, FAQ accordions,
  * validation, and Google Sheets form submission.
  */
 
@@ -146,6 +146,7 @@ function initStatsCounter() {
   const animateCounter = (el) => {
     const target = Number(el.dataset.target || 0);
     const decimals = Number(el.dataset.decimals || 0);
+    const prefix = el.dataset.prefix || '';
     const suffix = el.dataset.suffix || '';
     const duration = 1400;
     const startTime = performance.now();
@@ -154,11 +155,11 @@ function initStatsCounter() {
       const progress = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = eased * target;
-      el.textContent = (decimals > 0 ? current.toFixed(decimals) : Math.floor(current).toLocaleString()) + suffix;
+      el.textContent = prefix + (decimals > 0 ? current.toFixed(decimals) : Math.floor(current).toLocaleString()) + suffix;
       if (progress < 1) {
         requestAnimationFrame(step);
       } else {
-        el.textContent = (decimals > 0 ? target.toFixed(decimals) : target.toLocaleString()) + suffix;
+        el.textContent = prefix + (decimals > 0 ? target.toFixed(decimals) : target.toLocaleString()) + suffix;
       }
     };
 
@@ -241,31 +242,54 @@ function initInlineTracker() {
         <strong>Tracking ID: ${escapeHtml(id)}</strong>
         <span class="track-pill">In Transit</span>
       </div>
-      <p class="track-status-copy">Shipment is currently processed via the Ship Mantras network. Live tracking milestones and ePOD updates are visible in your Ship Mantras dashboard.</p>
+      <p class="track-status-copy">Shipment is currently processed via the ShipMantras network. Live tracking milestones and ePOD updates are visible in your ShipMantras dashboard.</p>
       <small>Need live support on this AWB? Call or WhatsApp <a href="tel:9266041297" class="inline-link">+91 9266041297</a>.</small>
     `;
   });
 }
 
-/* ======================== WHY CHOOSE 4-PILLAR FILTER ======================== */
+/* ======================== WHY CHOOSE 4-PILLAR FILTER & EXPLORE TOGGLES ======================== */
 function initWhyChooseFilter() {
   const filterBtns = document.querySelectorAll('.filter-pill');
   const bands = document.querySelectorAll('.pillar-band');
-  if (!filterBtns.length || !bands.length) return;
+  const exploreBtns = document.querySelectorAll('.btn-explore-pillar');
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.pillar;
+  if (filterBtns.length && bands.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.pillar;
 
-      filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
 
-      bands.forEach((band) => {
-        const show = target === 'all' || band.dataset.pillar === target;
-        band.hidden = !show;
-        if (show) {
-          band.classList.add('visible');
-        }
+        bands.forEach((band) => {
+          const show = target === 'all' || band.dataset.pillar === target;
+          band.hidden = !show;
+          if (show) {
+            band.classList.add('visible');
+          }
+        });
       });
+    });
+  }
+
+  exploreBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('aria-controls');
+      const extraPanel = targetId ? document.getElementById(targetId) : null;
+      if (!extraPanel) return;
+
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const defaultLabel = btn.dataset.labelCollapsed || 'View All Features';
+      const expandedLabel = btn.dataset.labelExpanded || 'Show Less';
+      const labelSpan = btn.querySelector('.explore-label');
+
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      btn.classList.toggle('expanded', !isExpanded);
+      extraPanel.hidden = isExpanded;
+
+      if (labelSpan) {
+        labelSpan.textContent = isExpanded ? defaultLabel : expandedLabel;
+      }
     });
   });
 }
@@ -334,7 +358,7 @@ function initLeadForm() {
         showFeedback(
           feedback,
           'success',
-          'Thank you! Your inquiry has been recorded (Demo Mode).'
+          'Thank you for signing up! You will receive your Shipping Mantras very shortly.'
         );
         form.reset();
       }, 600);
@@ -362,7 +386,7 @@ function initLeadForm() {
       showFeedback(
         feedback,
         'success',
-        'Thank you! Your inquiry has been received. Our sales team will contact you shortly with customised shipping rates.'
+        'Thank you for signing up! You will receive your Shipping Mantras very shortly.'
       );
       form.reset();
     } catch (err) {

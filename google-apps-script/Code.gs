@@ -5,7 +5,7 @@
  */
 
 const SHEET_NAME = 'Leads';
-const NOTIFY_EMAIL = ''; // Optional: e.g. 'support@shipmantras.com'
+const NOTIFY_EMAIL = 'sales@shipmantras.com'; // Lead alert recipient
 
 function doGet() {
   return ContentService
